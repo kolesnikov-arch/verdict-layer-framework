@@ -97,6 +97,16 @@ Everything you can actually run sits in
 - Platform & enabling teams designing AI-delivery admission controls
 - Engineering leaders who want a measurable property, not slides
 
+## From Research to Engineering Practice
+
+The Verdict Layer Framework provides conceptual foundations for independent admission decisions in AI-assisted software engineering.
+
+For organizations evaluating their own AI delivery processes, I offer a scoped **AI Coding Delivery Audit** focused on evidence quality, verification boundaries and engineering decision authority. The engagement is an evidence-based diagnostic, not certification or a guarantee of defect discovery. Contact the author below for a short fit conversation.
+
+[AI Coding Delivery Audit — scope and deliverables](https://github.com/patchward/docs/blob/main/PRODUCTS.md#ai-coding-delivery-audit--evidence--admission-diagnostic) (subject to public availability).
+
+For standalone tools and current ecosystem documentation as they become available, visit the [Patchward organization](https://github.com/patchward). The framework remains a separate theory and research repository; advisory services do not imply public distribution of a controller.
+
 ## Author
 
 **Dmitriy Kolesnikov.**
