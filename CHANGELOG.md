@@ -5,6 +5,17 @@ All notable changes to the Verdict Layer Framework will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-11-29
+
+Public conceptual revision: evidence, verification and admission architecture.
+
+- Added reference architecture, evidence and decision model, and measurement model.
+- Clarified conditional false-accept, coverage, correct yield, unknown outcomes and the zero-admission case; historical study records remain unchanged.
+- Distinguished reference match, sufficiency, functional verification and admission authority.
+- Recognized strong existing CI/review as a valid baseline; additional controls require justified value.
+- Updated English navigation, manifesto, glossary and limitations. Preserved original license and frozen Chinese translations.
+- No new experiment, controller implementation or production-validation claim.
+
 ## [2.0.0] - 2026-06-26
 
 Re-conceived from an "AI governance" pattern collection into a focused **trust-measurement**

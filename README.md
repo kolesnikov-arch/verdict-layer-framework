@@ -1,101 +1,51 @@
 # Verdict Layer Framework
 
-**🇺🇸 English | [🇨🇳 简体中文](README_zh.md)**
+**English | [简体中文 — historical translation](README_zh.md)**
 
-A measurement-first framework for **trust in AI-generated changes** — patterns and
-standards for deciding which AI changes an engineering organization can safely admit.
+**Evidence, verification and admission architecture for AI-assisted software engineering.**
+
+Version 2.1 — a public conceptual framework by Dmitriy Kolesnikov.
 
 ## The reframe
 
-Most of the field measures one axis — **capability**: *can the agent solve the task?*
-(resolve rate, pass rate). That is a property of the model. It is not the question an
-engineering organization has to answer before code reaches main.
+> **Capability asks: can the agent solve the task?**  
+> **Trust asks: can the organization justify accepting the change?**
 
-> **Capability asks: "Can the agent solve the task?"**
-> **Trust asks: "Can the organization safely accept the change?"**
+Capability and admission are distinct engineering questions. Trust in an admission decision is a property of the engineering process, its evidence and policy within a stated scope; it is not a global model rating. More capable agents do not remove the need to know what evidence supports a particular decision.
 
-**Trust is a property of the engineering *process*, not of the model.** This framework is
-about that second axis.
+The framework separates a proposed change, the evidence about it, independent assessment, authorized admission and measurement of the process. Its decision vocabulary is **accept · escalate · reject**, with review as a deliberate escalation outcome. An unresolved check is not a pass.
 
-Operationally, so the word can't drift into "governance":
+## Start here
 
-> **Trust = the probability that an automatically admitted AI change actually conforms to
-> the stated requirements** (measured as `1 − false-accept rate` on an independent oracle).
+| Document | Question |
+|---|---|
+| [Manifesto](MANIFESTO.md) | Why separate generation from judgment? |
+| [Reference architecture](REFERENCE_ARCHITECTURE.md) | Which responsibilities and boundaries make admission accountable? |
+| [Evidence and decision model](EVIDENCE_AND_DECISION_MODEL.md) | What does evidence establish, and who can decide? |
+| [Measurement model](MEASUREMENT_MODEL.md) | How do we measure false-accept, coverage, yield and costs without confusing denominators? |
+| [Current scope and limitations](CURRENT_SCOPE_AND_LIMITATIONS.md) | What is known, unknown and not claimed? |
+| [Glossary](GLOSSARY.md) | Shared definitions |
+| [Changelog](CHANGELOG.md) | Evolution of the framework |
 
-## Why a second axis
+The architecture is technology-neutral. Existing CI, review and organizational controls may already satisfy its responsibilities. A new control is justified only by a demonstrated residual need and proportionate value.
 
-A test an agent writes for its own change is self-referential — it passes for a correct
-fix *and* a confidently wrong one. As AI autonomy rises, human review stops being a
-complete inspection and becomes a **sampling process**. So the cost of a single silently
-accepted wrong change grows faster than the cost of generating the code. That is where an
-independent admission decision earns its place.
+## Evidence, not a product-performance claim
 
-The decision is **three-state, not two** — an "answer or escalate" system that knows when
-it does not know:
+The [July 2026 held-out study](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/RESULTS.md) reported 17/50 wrong silent shipments without the gate versus 0/50 with the gate, per assigned task. The gated arm produced **zero Verified verdicts**, 24 correct and 14 wrong fixes flagged for review, and five correct fixes blocked. Its conditional false-accept among automatic admissions is therefore undefined, not zero. The historical pessimistic sensitivity is 14/50 versus 17/50 if wrong review-flagged changes merge anyway.
 
-> **accept · review · reject**
+This is one Python SWE-bench Lite evaluation with a benchmark-specific reference proxy, not a production result, model ranking or proof of a new control's general effectiveness. See the [historical protocol](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/PREREGISTRATION.md), [limitations](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/CURRENT_SCOPE_AND_LIMITATIONS.md) and [preprint, version 0.2](https://doi.org/10.5281/zenodo.21721312). No new experiment is reported in this framework version.
 
-## Status — honest by construction
+## Where the practical work lives
 
-This is an active research effort. A trust project that hides its limits has already
-failed its own thesis, so the limits come first:
+- [Historical Patchward research](https://github.com/kolesnikov-arch/patchward) — original studies, artifacts and historical tools.
+- [Verdict logic simulator](https://kolesnikov-arch.github.io/patchward/sim/) — an educational illustration, not an operational gate.
+- [Patchward organization](https://github.com/patchward) — standalone tools and current ecosystem documentation as they become publicly available. Reference verification, benchmark measurement, research and control are distinct; no public tool is represented as a complete admission controller.
 
-- The headline number comes from a **frozen, independent held-out evaluation**, completed
-  2026-07-05 against a [pre-registered scoring contract](https://github.com/kolesnikov-arch/patchward/blob/main/PREREGISTRATION.md)
-  published before the outcome existed: on 50 held-out tasks, the same model **silently
-  shipped 17/50 wrong fixes ungated vs 0/50 gated** — full results, confidence intervals,
-  disclosed costs, and reproducible artifacts in
-  **[patchward — held-out results](https://github.com/kolesnikov-arch/patchward/blob/main/RESULTS.md)**.
-- One held-out evaluation so far; validated on a public software-engineering benchmark
-  only, not production CI.
-- See **[Current Scope & Limitations](CURRENT_SCOPE_AND_LIMITATIONS.md)** before drawing
-  any conclusion.
-
-## What this is
-
-Abstracted patterns and standards for building an independent trust/admission layer for
-AI-generated changes. They are **not** a product (there is no code to install), **not** a
-startup pitch, and **not** implementation-specific (tool names, stage names, prompts, and
-internal logic are deliberately omitted).
-
-What is public is the **method and the proofs**; the implementation is not the object of
-publication. When results are ready, reproducibility means two things: *verify our
-published evaluation artifacts*, and *measure your own trust* with the method — never
-*reproduce our controller*.
-
-## Contents
-
-| Document | What it covers |
-|----------|---------------|
-| [Verdict Layer Manifesto](MANIFESTO.md) | The reasoning: independent verification over self-report |
-| [Current Scope & Limitations](CURRENT_SCOPE_AND_LIMITATIONS.md) | What this work does **not** yet prove |
-| [Glossary](GLOSSARY.md) | Definitions for every term on the trust axis |
-
-> This is the theory layer, kept intentionally minimal. Earlier architecture-pattern drafts
-> that did not serve the trust thesis have been removed; their history remains in git.
-
-## Where the runnable parts live
-
-This repository is reasoning only — there is nothing here to install, on purpose.
-Everything you can actually run sits in
-**[patchward](https://github.com/kolesnikov-arch/patchward)**:
-
-- **[`check/`](https://github.com/kolesnikov-arch/patchward/tree/main/check)** —
-  `pip install patchward-check`. The smallest instance of this framework's second thesis:
-  it flags changes that rewrite the tests judging them. One check, no oracle, MIT.
-- **[Interactive sim](https://kolesnikov-arch.github.io/patchward/sim/)** —
-  a walkthrough of the tri-state verdict logic in the browser. *(Moved here from this
-  repository — the interactive artifact belongs next to the tool.)*
-- **[RESULTS.md](https://github.com/kolesnikov-arch/patchward/blob/main/RESULTS.md)** —
-  the held-out evaluation: 17/50 wrong fixes shipped silently ungated, 0/50 gated.
-- **[`evaluation-artifacts/`](https://github.com/kolesnikov-arch/patchward/tree/main/evaluation-artifacts)** —
-  every figure above, recomputable.
+This repository contains conceptual documents, not runnable controller software. It is not an industry standard, certification program or promise of production assurance. Proprietary implementation details are not part of the publication.
 
 ## Who this is for
 
-- CTOs / VP Engineering weighing how to safely accept AI-generated changes
-- Platform & enabling teams designing AI-delivery admission controls
-- Engineering leaders who want a measurable property, not slides
+CTOs, engineering directors, enterprise and solution architects, platform engineering and AI enablement teams designing or evaluating AI-assisted delivery. The intended outcome is a clearer, evidence-based engineering decision, not an additional approval layer for its own sake.
 
 ## From Research to Engineering Practice
 
@@ -103,22 +53,16 @@ The Verdict Layer Framework provides conceptual foundations for independent admi
 
 For organizations evaluating their own AI delivery processes, I offer a scoped **AI Coding Delivery Audit** focused on evidence quality, verification boundaries and engineering decision authority. The engagement is an evidence-based diagnostic, not certification or a guarantee of defect discovery. Contact the author below for a short fit conversation.
 
-[AI Coding Delivery Audit — scope and deliverables](https://github.com/patchward/docs/blob/main/PRODUCTS.md#ai-coding-delivery-audit--evidence--admission-diagnostic) (subject to public availability).
-
-For standalone tools and current ecosystem documentation as they become available, visit the [Patchward organization](https://github.com/patchward). The framework remains a separate theory and research repository; advisory services do not imply public distribution of a controller.
+[AI Coding Delivery Audit — scope and deliverables](https://github.com/patchward/docs/blob/main/PRODUCTS.md#ai-coding-delivery-audit--evidence--admission-diagnostic) (subject to public availability). The historical [measurement protocol](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/MEASUREMENT_PROTOCOL.md) is a separate method, not the audit itself.
 
 ## Author
 
-**Dmitriy Kolesnikov.**
-**Contact:** [kolesnikov.arch@gmail.com](mailto:kolesnikov.arch@gmail.com)  ·
+**Dmitriy Kolesnikov — Solution & Enterprise Architect | AI Coding Evaluation.**  
+**Contact:** [kolesnikov.arch@gmail.com](mailto:kolesnikov.arch@gmail.com) ·
 [LinkedIn](https://www.linkedin.com/in/dmitriy-kolesnikov-631b67169) ·
 [X @kolesnikov_arc](https://x.com/kolesnikov_arc) ·
 [Newsletter: Trust in AI Delivery](https://dmitriykolesnikov.substack.com)
 
-## License & Usage
+## License and language
 
-Published under **Creative Commons Attribution-NonCommercial 4.0 International
-(CC BY-NC 4.0)**. You may read, study, cite, and use these blueprints for internal
-organizational governance. Commercial use, resale, consulting, derivative commercial
-products, or training offerings require written permission via the contact above. See
-[LICENSE](LICENSE).
+The framework is published under **CC BY-NC 4.0**, with the existing author permissions and commercial-use conditions in [LICENSE](LICENSE). Linked materials and software have their own terms; this framework does not relicense them. English is canonical. Chinese documents are frozen translations dated 2026-07-25 and do not describe every v2.1 change.

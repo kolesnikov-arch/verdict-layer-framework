@@ -1,46 +1,27 @@
-# Current Scope & Limitations
+# Current scope and limitations
 
-What this work does **not** yet show — listed first, on purpose. A trust project that hides
-its limits has already failed its own thesis.
+Version 2.1. The framework describes a conceptual architecture and bounded measurement approach, not a validated production system, product, standard or certification.
 
-This page states the **thesis-level** limits. The detailed, measurement-level limitations of
-the specific benchmark and runs live with the evidence, in
-[patchward](https://github.com/kolesnikov-arch/patchward).
+## Evidence actually published
 
-## Scope of the claim
+- The historical [July 5 held-out evaluation](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/RESULTS.md) used 50 Python SWE-bench Lite tasks per arm. It reported 17/50 versus 0/50 wrong silent shipments per assigned task. The gated arm made zero Verified decisions; its conditional false-accept among automatic admissions is undefined. It flagged 24 correct and 14 wrong fixes for review and blocked five correct fixes. The pessimistic sensitivity was 14/50 versus 17/50 under the published scenario. These figures belong to that study, not the performance of any standalone public tool.
+- The historical detector [Study #1](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/check/study-artifacts/RESULTS.md) and self-report [Study #3](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/selfreport/RESULTS.md) examine separate questions, with limitations including LLM-rated labels. They do not replicate the held-out gate evaluation.
+- [Versioned preprint](https://doi.org/10.5281/zenodo.21721312). The historical results and [measurement-level limitations](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/CURRENT_SCOPE_AND_LIMITATIONS.md) remain the source of record. No new empirical run or independent replication is supplied by v2.1.
 
-- **Benchmark, not production.** The thesis is validated against an independent benchmark
-  oracle — **not** a live CI or a real production merge. Whether a benchmark false-accept
-  predicts real engineering risk is the top open question, not a settled fact.
-- **One ecosystem so far.** Validation to date is within a single language ecosystem; nothing
-  is claimed about others yet.
-- **The number is held-out-only.** The published headline comes from a frozen, independent
-  held-out evaluation completed against a pre-registered contract
-  ([results](https://github.com/kolesnikov-arch/patchward/blob/main/RESULTS.md)); development
-  observations remain feedback, not evidence. One held-out evaluation exists so far —
-  replication is future work.
+## Threats to validity
 
-## Threats to validity (thesis level)
+**Construct:** reference tests are a proxy for conformance, not all correctness, risk or security. Source identity and successful execution are not automatically sufficient evidence.
 
-- **Construct validity:** the oracle is a *proxy* for "the change is correct." A change can
-  satisfy or violate it without that perfectly matching real-world correctness or risk.
-- **External validity:** results are from one benchmark and one ecosystem; generalization to
-  other languages, repositories, task formats, and live CI is unproven.
-- **The instrument must be trusted too:** a trust metric is only as good as its calibration
-  and leak-safety. Verifying the instrument (calibration, leak-checks, the deliberate
-  false-block hunt) is treated as part of the proof — the evidence repo shows how.
+**External:** the held-out result concerns one benchmark, one ecosystem and one experimental configuration. Production transfer, other languages, tasks and policies are unestablished.
 
-## Negative results are retained
+**Selection and denominator:** conditional false-accept is tied to scored admissions; non-admissions and unknowns affect interpretation. Zero admissions cannot establish perfect trust. The historical per-task rate is a different quantity.
 
-Hypotheses that fail validation are kept as part of the project history, not deleted. The
-measurement evolves through rejected assumptions as much as confirmed ones.
+**Process:** proposal stochasticity, evaluator limitations, independence, provenance, costs and potential correlated errors affect the interpretation. A second model, a hash, or a deterministic policy does not guarantee an independent or complete measurement.
 
-## What we explicitly do NOT claim
+**Comparison:** adding a control is not necessarily better than existing CI and review. Establish incremental value against an appropriate baseline; retain evidence against the hypothesis and the burden of false blocks and escalation.
 
-- We do **not** make the model smarter or raise solve rate — by design; the value is on the
-  trust axis, not capability.
-- We do **not** claim to define an industry standard. We publish reproducible measurements;
-  adoption, if any, is earned later.
-- We do **not** claim novelty of the *concept* of admission control. The claim is a
-  calibrated, leak-safe, independently verifiable **measurement** of trust, with the evidence
-  to back it.
+## Publication boundary
+
+The conceptual documents do not publish or specify a proprietary controller implementation. Standalone public reference-verification tools and benchmark instruments answer limited questions, not general correctness or safe-to-ship. The framework neither mandates an extra tool nor certifies an adopter's implementation. No model ranking, improved solve rate, industry adoption or claim of novelty of admission control is asserted. Commercial engagements require separately agreed scope and authority.
+
+See [Measurement model](MEASUREMENT_MODEL.md) for definitions; [Reference architecture](REFERENCE_ARCHITECTURE.md) for conceptual responsibilities. Negative and inconclusive evidence should remain visible.

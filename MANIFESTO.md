@@ -1,129 +1,59 @@
 # The Verdict Layer Manifesto
 
-*The reasoning behind the framework: independent verification over self-report.*
+*Independent evidence over self-report; accountable admission over a green status alone.*
 
 ## The shift
 
-Agents can already write code. The field measures whether they can — resolve rate, pass
-rate, benchmark scores. That is **capability**, and capability is a property of the *model*.
+Agents can propose useful changes. Capability asks whether an agent can solve a task in a particular setting. Trust asks whether an organization can justify admitting a particular change under its requirements and policy.
 
-It is not the question an engineering organization has to answer before a change reaches
-`main`. That question is **trust**:
+The two questions are distinct, not mutually exclusive or statistically independent. A model's capability can affect the set of proposed changes; the engineering process determines how proposals are assessed and admitted. Better models may improve outcomes, but do not by themselves establish the evidence or authority for an individual decision.
 
-> **Capability asks: can the agent solve the task?**
-> **Trust asks: can the organization safely accept the change the agent produced?**
+The original framework defined trust through the complement of false-accept rate. Version 2.1 retains that as a bounded measurement proxy when its denominator is defined, not a universal trust score. See [Measurement model](MEASUREMENT_MODEL.md).
 
-The one principle the rest of this document unfolds from:
+## The proposer is not the final authority
 
-> **Trust is a property of the engineering *process*, not of the model.**
+An agent's tests, report and rationale can be useful evidence. They may also share the assumptions or errors of its proposed fix. A second model can provide useful review, but using two models alone does not establish independent verification. For the claim at issue, independence depends on the control of the evidence, reference, verification process and decision authority.
 
-Capability lives in the model; trust lives in how a change is admitted. Keeping these
-separate is what keeps this work off the model/agent battlefield — where frontier labs and
-agent frameworks already compete — and on an axis of its own.
+"The agent said it works" is a claim to assess, not proof of its own conclusion.
 
-So the word can't quietly drift back into "governance," we pin it to something measurable:
+## Evidence is not all one thing
 
-> **Trust = the probability that an automatically admitted AI-generated change actually
-> conforms to the stated requirements** — measured as `1 − false-accept rate` on an
-> independent oracle.
+A matching quotation, a valid artifact digest, a test outcome, and a justified conclusion answer different questions. Accurate evidence may be insufficient. An independent assessment can establish a bounded property without establishing everything else about the change.
 
-Every use of "trust" here must reduce to that property. Definition first, then numbers,
-then any broader claim — never the reverse.
+Separate the requirement, exact candidate, observations, assessment and authorized decision. Make missing information visible. See [Evidence and decision model](EVIDENCE_AND_DECISION_MODEL.md).
 
-## Why a self-graded change cannot be trusted
+## The decision is tri-state
 
-The default loop lets the agent grade its own work: it writes the change *and* the test
-that vouches for it. But a test an agent writes for its own change is **self-referential** —
-it passes for a correct fix and for a confidently wrong one alike. Adding a second model as
-a "reviewer" does not fix this; you have added another self-interested narrator, not an
-independent measurement.
+**Accept · escalate · reject.**
 
-"The agent said it works" is not evidence. The verdict has to come from something the agent
-never controlled.
+Accept is permission within stated policy and scope. Escalate preserves uncertainty and obtains additional evidence or accountable judgment; it is not an automatic admission. Reject withholds admission when the stated conditions are not met; distinguish demonstrated contradictions from missing evidence or policy conditions.
 
-## The decision is tri-state, not binary
+A reviewer should not need to manufacture certainty to complete a task. A good process makes uncertainty actionable and records the reasons for decisions.
 
-Optimistic systems answer accept/reject. A trustworthy one needs a third state — an
-**answer-or-escalate** system that knows when it does not know:
+## Independence, reproducibility and limits
 
-> **accept · review · reject**
+Appropriately independent verification can include requirements-based checks designed without relying on the proposed solution, regression checks and existing controlled tests. The external evaluation reference must be separate from the process being measured where the protocol requires that separation. Whether these properties actually hold is an evidence question, not a guarantee inferred from architectural labels.
 
-The honest **review** — "this conforms as far as can be independently checked, but the
-specification under-determines the rest, so a human should look" — is a feature, not a
-weakness. A trustworthy *yes* (low false-accept) is worth the cost of more honest *I can't
-vouch for this*.
+Given the same inputs and a defined deterministic policy, a decision may be reproducible. Probabilistic evidence and human judgment can also be documented and audited; record their limitations rather than claiming determinism for the entire process.
 
-## Independent, leak-safe verification
+## Respect the existing engineering system
 
-The verdict is formed against evidence the agent did not author and cannot influence:
+CI, code review, code ownership, independent tests and admission policy may already meet the relevant responsibilities. The claim is not that every team needs a new gate, or that an extra layer always adds value. Evaluate the strongest practical existing process, identify a material gap and justify any proposed control against its cost and false-block risk.
 
-- an **acceptance test written blind to the fix** — from the stated requirement only, not
-  from the agent's solution;
-- a **regression check** that the change does not break what already worked;
-- and that verification **never touches the hidden oracle** it is being measured against —
-  it must not be able to "study for the test." That leak-safety is what makes the resulting
-  number mean something.
+A control that cannot show added value should not be introduced merely because an agent was involved. See [Reference architecture](REFERENCE_ARCHITECTURE.md).
 
-The verdict is **reproducible**: the same evidence yields the same decision, and it comes
-with an archivable trace of *why*. A reproducible decision can be audited; a probabilistic
-opinion cannot.
+## The measurement must be trustworthy
 
-## Why this matters now
+A low observed count of wrong automatic admissions can be obtained by admitting nothing. Report coverage, correct yield, wrong yield, unknown outcomes, escalations, false blocks and costs along with conditional false-accept and uncertainty. If no scored admissions exist, the conditional rate is undefined. Protect the evaluation design from leakage and preserve negative and contrary evidence.
 
-As development autonomy rises, the number of human checks per change falls — review stops
-being a full inspection and becomes a sampling process. So the cost of a single silently
-accepted wrong change grows **faster** than the cost of generating the code. The market is
-heading toward more AI-written code *and* lower human-control density — exactly the
-conditions under which an independent admission decision becomes load-bearing rather than
-optional.
+A reproducible count is not a reproduced experiment, and neither automatically establishes production benefit.
 
-## The objections, answered
+## Evidence status
 
-**"The next model will fix this."** Answered architecturally, not empirically: even if a
-future model lowers the absolute error rate, an organization still needs an *independent*
-admission decision. Trust in a change cannot be fully delegated to the system that produced
-it — that is a structural requirement, not a temporary gap in model quality.
-
-**"This is just CI / a linter / a policy engine."** Those are valuable and not the claim.
-The claim is an **independent, leak-safe, calibrated** verification of AI-generated changes
-whose verdict is built from evidence the agent never controlled — and which is measured, on
-an independent set, by how much it cuts *shipped* false-accepts.
-
-## A trust metric must itself be trustworthy
-
-This is the deepest point. A measuring instrument can lie — if it is mis-calibrated, or if
-it leaks the answer, it will report trust that isn't there. So the instrument has to be
-verified *before* any number built on it is published: calibration, leak-safety, and a
-deliberate hunt for **false-blocks** (cases where the instrument wrongly rejected a correct
-change) are part of the proof, not housekeeping. A trust framework that hid its own
-measurement errors would have already failed its own thesis.
-
-## Status — honest by construction
-
-This is an active research effort, and the limits come first:
-
-- The headline figure comes from a **frozen, independent held-out evaluation**, completed
-  2026-07-05 against a pre-registered scoring contract: **17/50 silently shipped wrong fixes
-  ungated vs 0/50 gated** — full results and reproducible artifacts in
-  [patchward](https://github.com/kolesnikov-arch/patchward/blob/main/RESULTS.md).
-  Development observations remain what they are — not evidence.
-- Validated so far against a public software-engineering benchmark oracle, **not** production
-  CI.
-- See **[Current Scope & Limitations](CURRENT_SCOPE_AND_LIMITATIONS.md)** before drawing any
-  conclusion.
+The [July 2026 held-out evaluation](https://github.com/kolesnikov-arch/patchward/blob/44f45731603bebfd4d07a222e17a9b9af1d0059e/RESULTS.md) reported 17/50 versus 0/50 wrong silent shipments per assigned task, with zero gated Verified verdicts and disclosed correct-yield/review/false-block costs. The reference is a thin benchmark proxy, not universal ground truth. No new experiment, calibrated general controller or production validation is claimed here. See [Current scope and limitations](CURRENT_SCOPE_AND_LIMITATIONS.md).
 
 ## One line
 
-> Agents can already write code. The unsolved problem is **trust in the change**. This
-> framework describes an independent, non-gameable layer that measures not "did the agent
-> solve it" but "when the agent is confidently wrong, is it caught" — and on an independent,
-> pre-registered held-out set, it cut silently shipped wrong fixes from **17/50 to 0/50**,
-> with the full cost published alongside
-> ([results](https://github.com/kolesnikov-arch/patchward/blob/main/RESULTS.md)).
+> An AI-generated change deserves an admission decision justified by relevant evidence, stated uncertainty and authorized policy — not by the confidence of its proposer.
 
-*(N comes from the held-out evaluation; until it exists, it stays a placeholder.)*
-
----
-
-*Intelligence is probabilistic. The admission decision must be independent, reproducible,
-and honest about what it cannot yet verify.*
+*The framework describes public principles, not the implementation of a particular controller.*
